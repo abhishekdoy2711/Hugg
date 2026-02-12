@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffffff,#ffe5e5,#d6002a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.heart {
+  position:fixed;
+  bottom:-20px;
+  animation: floatUp linear infinite;
+  opacity:0.75;
+}
+
+@keyframes floatUp {
+  to { transform:translateY(-110vh); }
+}
+
+.card {
+  background:white;
+  padding:26px;
+  border-radius:22px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.18);
+  max-width:360px;
+  text-align:center;
+  z-index:2;
+}
+
+h2 { color:#c4002b; }
+
+button {
+  background:#c4002b;
+  color:white;
+  border:none;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:16px;
+}
+
+.photo {
+  width:140px;
+  height:140px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid #ffb3c1;
+  margin:10px 0;
+}
+
+.gif {
+  width:160px;
+  border-radius:14px;
+  margin:8px 0;
+}
+
+.barWrap {
+  width:100%;
+  height:12px;
+  background:#ffd6de;
+  border-radius:20px;
+  margin-top:14px;
+  overflow:hidden;
+}
+
+.bar {
+  height:100%;
+  width:0%;
+  background:#d6002a;
+  animation: load 2s linear forwards;
+}
+
+@keyframes load {
+  to { width:100%; }
+}
+
+.poem {
+  font-style: italic;
+  line-height:1.6;
+  font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ Background Music -->
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<20;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*18)+"px";
+  h.style.animationDuration=(4+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<div class="card" id="box">
+
+<h2>Hug Day 🤍</h2>
+<img class="photo" src="ritika.jpg">
+<p>This is for you… tap slowly.</p>
+<button onclick="next1()">Start</button>
+
+</div>
+
+<script>
+
+function next1(){
+document.getElementById("bgm").play();
+
+box.innerHTML = `
+<h2>I Miss You</h2>
+<img class="photo" src="ritika.jpg">
+<p>I miss you so much<br>
+I wish I could reach out and touch you.</p>
+<button onclick="next2()">Next</button>`;
+}
+
+function next2(){
+box.innerHTML = `
+<h2>If You Were Here</h2>
+<img class="gif" src="https://media.giphy.com/media/3M4NpbLCTxBqU/giphy.gif">
+<p>I’d just come close and hug you.<br>
+No words first.</p>
+<button onclick="next3()">Next</button>`;
+}
+
+function next3(){
+box.innerHTML = `
+<h2>Truth</h2>
+<p>Being away from you is hard.<br>
+You matter deeply to me.</p>
+<button onclick="next4()">Next</button>`;
+}
+
+function next4(){
+box.innerHTML = `
+<h2>Hold To Hug ❤️</h2>
+<p>Press and hold</p>
+<button
+onmousedown="startHold()"
+onmouseup="cancelHold()"
+ontouchstart="startHold()"
+ontouchend="cancelHold()">Hold</button>`;
+}
+
+let holdTimer;
+
+function startHold(){
+  holdTimer = setTimeout(finalMsg,1500);
+}
+
+function cancelHold(){
+  clearTimeout(holdTimer);
+}
+
+function finalMsg(){
+box.innerHTML = `
+<h2>Sending Tight Hug… ❤️</h2>
+<img class="gif" src="https://media.giphy.com/media/42YlR8u9gV5Cw/giphy.gif">
+<div class="barWrap"><div class="bar"></div></div>
+<p style="font-size:14px;">Delivering to heart…</p>`;
+
+setTimeout(showPoem, 2200);
+}
+
+function showPoem(){
+box.innerHTML = `
+<h2>For You</h2>
+<div class="poem">
+I miss you in the quiet between two breaths,<br>
+like a name my heart keeps repeating.<br>
+Today is hug day — and my arms feel empty,<br>
+like they forgot their only purpose.<br><br>
+
+I want to hold you close enough<br>
+that the world loses our address.<br>
+No clocks, no distance, no goodbye —<br>
+just your heartbeat against mine.<br><br>
+
+And let me be small for a moment,<br>
+my head in your lap, safe and still —<br>
+if love could be one endless whisper:<br>
+I miss you, and I miss you, and I miss you.
+</div>`;
+}
+
+</script>
+
+</body>
+</html>
